@@ -87,7 +87,7 @@
         .row-style { border-left: 4px solid #a855f7; }
         .row-itens { border-left: 4px solid #f59e0b; }
 
-        /* Mobile View Mode Overrides */
+        /* Mobile View Mode Overrides (Extra clean & simple) */
         body.view-mobile .desktop-only-table { display: none !important; }
         body.view-mobile .mobile-only-cards { display: block !important; }
         body.view-mobile .mobile-bottom-nav { display: flex !important; }
@@ -95,6 +95,7 @@
         body.view-mobile .desktop-grid-layout { display: block !important; }
         body.view-mobile .desktop-tabs-bar { display: none !important; }
         body.view-mobile .mobile-quick-box { display: block !important; }
+        body.view-mobile .mobile-hide-extra { display: none !important; }
         body.view-mobile #app-dashboard { padding-bottom: 5.5rem; }
 
         body.view-pc .desktop-only-table { display: block !important; }
@@ -114,6 +115,26 @@
 
     <!-- TOAST NOTIFICATIONS -->
     <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- CONFIRM MODAL (#confirm-modal) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="panel-card crimson-glow-border rounded-2xl max-w-md w-full p-6 animate-fade-in">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-crimson/20 border border-crimson/40 flex items-center justify-center text-crimson-bright">
+                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-extrabold text-white">Confirmar Ação</h3>
+            </div>
+            <p id="confirm-message" class="text-sm text-gray-300 leading-relaxed mb-6">Tem certeza que deseja continuar?</p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs sm:text-sm font-bold transition">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-bright text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-crimson/30 transition">
+                    Confirmar
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- CAIXA INICIAL MODAL -->
@@ -206,38 +227,23 @@
         </div>
     </div>
 
-    <!-- MOBILE QUICK ADD MODAL (+ NOVO) -->
+    <!-- MOBILE QUICK ADD MODAL (SIMPLE & CLEAN FOR CELULAR) -->
     <div id="mobile-quick-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-0 sm:p-4">
-        <div class="panel-card crimson-glow-border rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 animate-fade-in max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3.5 mb-4">
+        <div class="panel-card crimson-glow-border rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 animate-fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
                 <h3 class="text-base font-black text-white flex items-center gap-2 uppercase">
-                    <i class="fa-solid fa-bolt text-crimson-bright"></i>
-                    Lançamento Rápido (Celular)
+                    <i class="fa-solid fa-plus-circle text-crimson-bright"></i>
+                    Novo Lançamento
                 </h3>
                 <button type="button" onclick="closeMobileQuickModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
-            <!-- Smart Text Parser -->
-            <div class="p-3.5 rounded-2xl bg-obsidian border border-crimson/35 mb-4">
-                <label class="block text-[11px] font-extrabold uppercase text-crimson-bright mb-1.5">
-                    <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Preencher por Texto (Colar ou Digitar)
-                </label>
-                <div class="flex gap-2">
-                    <input type="text" id="smart-text-input" placeholder="Ex: BUYU 11 wars 53,68 pix alex"
-                        class="flex-1 bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:border-crimson-bright focus:outline-none">
-                    <button type="button" onclick="parseSmartText()" class="px-3.5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-bright text-white text-xs font-extrabold whitespace-nowrap">
-                        Aplicar
-                    </button>
-                </div>
-                <p class="text-[10px] text-gray-500 mt-1.5 font-mono">Exemplos: "BUYU 11 wars 53,68 pix alex" ou "SrDark 2 rifa17 24 pix"</p>
-            </div>
-
-            <!-- Destination Category Selector -->
+            <!-- Simple Destination Selector -->
             <div class="grid grid-cols-3 gap-2 mb-4">
                 <button type="button" onclick="setQuickCategory('sales')" id="qcat-sales" class="qcat-btn py-2.5 px-2 rounded-xl bg-crimson text-white text-xs font-extrabold text-center border border-crimson-bright">
-                    Venda / Item
+                    Venda
                 </button>
                 <button type="button" onclick="setQuickCategory('rifa17')" id="qcat-rifa17" class="qcat-btn py-2.5 px-2 rounded-xl bg-charcoal text-gray-300 text-xs font-bold text-center border border-white/10">
                     Rifa 17 WAR
@@ -250,42 +256,22 @@
             <form id="mobile-quick-form" onsubmit="handleMobileQuickSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="q-category" value="sales">
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Vendedor</label>
-                        <select id="q-seller" class="seller-select w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-sm font-bold text-white focus:border-crimson focus:outline-none">
-                            <option value="Alex">Alex</option>
-                            <option value="DuFlow">DuFlow</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Status</label>
-                        <select id="q-status" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-sm font-bold text-white focus:border-crimson focus:outline-none">
-                            <option value="Pago">✅ Pago</option>
-                            <option value="Pendente">⏳ Pendente</option>
-                        </select>
-                    </div>
-                </div>
-
                 <div>
-                    <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Nick do Cliente / Participante</label>
-                    <input type="text" id="q-nick" placeholder="Digite o nick..." required
+                    <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Nome / Nick</label>
+                    <input type="text" id="q-nick" placeholder="Ex: davy, charle..." required
                         class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-3 text-base text-white focus:border-crimson focus:outline-none">
                 </div>
 
-                <div id="q-item-row" class="grid grid-cols-12 gap-2.5">
-                    <div class="col-span-7">
-                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Item</label>
-                        <div class="flex gap-1.5">
-                            <input type="text" id="q-item" value="wars" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none">
-                            <button type="button" onclick="document.getElementById('q-item').value='wars'" class="px-2.5 rounded-xl bg-white/5 text-[11px] font-bold text-crimson-bright border border-white/10">wars</button>
-                            <button type="button" onclick="document.getElementById('q-item').value='style'" class="px-2.5 rounded-xl bg-white/5 text-[11px] font-bold text-purple-400 border border-white/10">style</button>
-                        </div>
-                    </div>
-                    <div class="col-span-5">
-                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Unid. / Cotas</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Qtd. / Cotas</label>
                         <input type="number" id="q-qty" value="1" min="1" required
-                            class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-base font-mono text-white focus:border-crimson focus:outline-none">
+                            class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-base font-mono text-white focus:border-crimson focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Valor (R$ / WAR)</label>
+                        <input type="number" id="q-value" step="0.01" min="0" placeholder="0.00" required
+                            class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-base font-mono text-white focus:border-crimson focus:outline-none">
                     </div>
                 </div>
 
@@ -300,20 +286,30 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Valor</label>
-                        <input type="number" id="q-value" step="0.01" min="0" placeholder="0.00" required
-                            class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-base font-mono text-white focus:border-crimson focus:outline-none">
+                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Status</label>
+                        <select id="q-status" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-3 text-sm font-bold text-white focus:border-crimson focus:outline-none">
+                            <option value="Pago">Pago</option>
+                            <option value="Pendente">Pendente</option>
+                        </select>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Observação (Opcional)</label>
-                    <input type="text" id="q-note" placeholder="Ex: FEITO PRO ALEX"
-                        class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white placeholder-gray-600 focus:border-crimson focus:outline-none">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Vendedor</label>
+                        <select id="q-seller" class="seller-select w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:border-crimson focus:outline-none">
+                            <option value="Alex">Alex</option>
+                            <option value="DuFlow">DuFlow</option>
+                        </select>
+                    </div>
+                    <div id="q-item-box">
+                        <label class="block text-[11px] font-bold uppercase text-gray-400 mb-1">Item</label>
+                        <input type="text" id="q-item" value="wars" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-crimson focus:outline-none">
+                    </div>
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-crimson to-crimson-bright text-white font-black uppercase tracking-wide text-sm shadow-lg shadow-crimson/35 active:scale-[0.99] transition">
-                    <i class="fa-solid fa-cloud-arrow-up mr-2"></i> Salvar na Nuvem Agora
+                    <i class="fa-solid fa-check mr-1.5"></i> Salvar
                 </button>
             </form>
         </div>
@@ -345,12 +341,12 @@
                     <button type="button" onclick="setViewMode('mobile')" id="login-mode-mobile"
                         class="py-3 px-3 rounded-2xl border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition bg-charcoal border-white/15 text-gray-300 hover:border-crimson/50">
                         <i class="fa-solid fa-mobile-screen-button text-base text-crimson-bright"></i>
-                        <span>Visualizar pelo Celular</span>
+                        <span>Celular</span>
                     </button>
                     <button type="button" onclick="setViewMode('pc')" id="login-mode-pc"
                         class="py-3 px-3 rounded-2xl border text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition bg-crimson/20 border-crimson-bright text-white shadow-md shadow-crimson/20">
                         <i class="fa-solid fa-desktop text-base text-crimson-bright"></i>
-                        <span>Visualizar pelo PC</span>
+                        <span>PC</span>
                     </button>
                 </div>
             </div>
@@ -418,13 +414,13 @@
                                 <span id="cloud-status-text">Conectando...</span>
                             </span>
                         </div>
-                        <p class="text-[10px] sm:text-[11px] font-mono text-gray-400 mt-0.5">GESTÃO DE RIFAS, TROCAS & VENDAS</p>
+                        <p class="mobile-hide-extra text-[10px] sm:text-[11px] font-mono text-gray-400 mt-0.5">GESTÃO DE RIFAS, TROCAS & VENDAS</p>
                     </div>
                 </div>
 
                 <!-- Search & Seller Filter Pills -->
                 <div class="flex flex-wrap items-center gap-2 flex-1 max-w-2xl justify-end">
-                    <div class="relative flex-1 min-w-[140px] max-w-xs">
+                    <div class="mobile-hide-extra relative flex-1 min-w-[140px] max-w-xs">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
                         <input type="text" id="global-search" placeholder="Buscar cliente, item, obs..."
                             class="w-full bg-charcoal border border-white/10 rounded-xl pl-8 pr-3 py-2 text-xs sm:text-sm text-white placeholder-gray-500 focus:border-crimson focus:outline-none">
@@ -451,20 +447,20 @@
                         </button>
                     </div>
 
-                    <button onclick="openCaixaModal()" title="Editar Caixa / Saldo Inicial" class="px-2.5 py-2 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 text-xs font-bold text-crimson-bright transition flex items-center gap-1.5">
+                    <button onclick="openCaixaModal()" title="Editar Caixa / Saldo Inicial" class="mobile-hide-extra px-2.5 py-2 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 text-xs font-bold text-crimson-bright transition flex items-center gap-1.5">
                         <i class="fa-solid fa-vault"></i> <span class="hidden md:inline">Caixa Inicial</span>
                     </button>
 
-                    <button onclick="exportJSON()" title="Exportar Backup JSON" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
+                    <button onclick="exportJSON()" title="Exportar Backup JSON" class="mobile-hide-extra px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-download text-crimson-bright"></i> <span class="hidden lg:inline">Backup</span>
                     </button>
 
-                    <label title="Importar Backup JSON para a Nuvem" class="cursor-pointer px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
+                    <label title="Importar Backup JSON para a Nuvem" class="mobile-hide-extra cursor-pointer px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-upload text-emerald-400"></i> <span class="hidden lg:inline">Importar</span>
                         <input type="file" accept=".json" class="hidden" onchange="importJSON(event)">
                     </label>
 
-                    <button onclick="exportCSV()" title="Exportar Planilha CSV/Excel" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
+                    <button onclick="exportCSV()" title="Exportar Planilha CSV/Excel" class="mobile-hide-extra px-2.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-gray-300 transition flex items-center gap-1.5">
                         <i class="fa-solid fa-file-excel text-emerald-500"></i> <span class="hidden lg:inline">CSV</span>
                     </button>
 
@@ -485,8 +481,8 @@
             <!-- MOBILE QUICK BANNER (VISIBLE ONLY IN CELULAR MODE) -->
             <div class="mobile-quick-box hidden mb-4">
                 <button onclick="openMobileQuickModal()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-crimson to-crimson-bright text-white font-black text-sm uppercase tracking-wide shadow-lg shadow-crimson/30 flex items-center justify-center gap-2.5 active:scale-[0.99] transition">
-                    <i class="fa-solid fa-bolt text-base"></i>
-                    <span>+ Lançar Venda ou Rifa Rápido</span>
+                    <i class="fa-solid fa-plus text-base"></i>
+                    <span>+ Novo Lançamento</span>
                 </button>
             </div>
 
@@ -503,7 +499,7 @@
                             <i class="fa-brands fa-pix"></i>
                         </div>
                     </div>
-                    <div class="mt-2.5 pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400 gap-0.5">
+                    <div class="mobile-hide-extra mt-2.5 pt-2 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400 gap-0.5">
                         <span>Alex: <strong id="pix-alex" class="text-gray-200">R$ 0,00</strong></span>
                         <span>DuFlow: <strong id="pix-duflow" class="text-gray-200">R$ 0,00</strong></span>
                     </div>
@@ -520,7 +516,7 @@
                             <i class="fa-solid fa-khanda"></i>
                         </div>
                     </div>
-                    <div class="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
+                    <div class="mobile-hide-extra mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
                         <span>Alex: <strong id="wars-alex" class="text-gray-200">0</strong></span>
                         <span>DuFlow: <strong id="wars-duflow" class="text-gray-200">0</strong></span>
                     </div>
@@ -537,7 +533,7 @@
                             <i class="fa-solid fa-gem"></i>
                         </div>
                     </div>
-                    <div class="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
+                    <div class="mobile-hide-extra mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
                         <span>Alex: <strong id="style-alex" class="text-gray-200">0</strong></span>
                         <span>DuFlow: <strong id="style-duflow" class="text-gray-200">0</strong></span>
                     </div>
@@ -554,7 +550,7 @@
                             <i class="fa-solid fa-boxes-stacked"></i>
                         </div>
                     </div>
-                    <div class="mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
+                    <div class="mobile-hide-extra mt-2.5 pt-2 border-t border-white/5 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-gray-400">
                         <span>Pagos: <strong id="count-paid" class="text-emerald-400">0</strong></span>
                         <span>Pendentes: <strong id="count-pending" class="text-amber-400">0</strong></span>
                     </div>
@@ -600,7 +596,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">VENDAS: STYLE & ITENS</h3>
-                                    <p class="text-xs text-gray-400">Controle de vendas diretas e trocas</p>
+                                    <p class="mobile-hide-extra text-xs text-gray-400">Controle de vendas diretas e trocas</p>
                                 </div>
                             </div>
                             <span id="badge-count-sales" class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-xs font-bold">0 registros</span>
@@ -706,7 +702,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">RIFA DE 17 WAR</h3>
-                                    <p class="text-xs text-gray-400">Participantes em WAR e PIX</p>
+                                    <p class="mobile-hide-extra text-xs text-gray-400">Participantes em WAR e PIX</p>
                                 </div>
                             </div>
 
@@ -715,10 +711,10 @@
                                     Cotas: <strong id="r17-quotas" class="text-white">0</strong>
                                 </span>
                                 <span class="px-2.5 py-1 rounded-xl bg-crimson/15 border border-crimson/30 text-crimson-bright">
-                                    WAR: <strong id="r17-war-total">0 WAR</strong> (<span id="r17-war-count">0</span>)
+                                    WAR: <strong id="r17-war-total">0 WAR</strong> <span class="mobile-hide-extra">(<span id="r17-war-count">0</span>)</span>
                                 </span>
                                 <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-                                    PIX: <strong id="r17-pix-total">R$ 0,00</strong> (<span id="r17-pix-count">0</span>)
+                                    PIX: <strong id="r17-pix-total">R$ 0,00</strong> <span class="mobile-hide-extra">(<span id="r17-pix-count">0</span>)</span>
                                 </span>
                             </div>
                         </div>
@@ -811,7 +807,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base sm:text-lg font-extrabold text-white tracking-tight">RIFA DA ASA WAR 1.0</h3>
-                                    <p class="text-xs text-gray-400">Participantes em PIX e STYLE</p>
+                                    <p class="mobile-hide-extra text-xs text-gray-400">Participantes em PIX e STYLE</p>
                                 </div>
                             </div>
 
@@ -820,10 +816,10 @@
                                     Cotas: <strong id="rasa-quotas" class="text-white">0</strong>
                                 </span>
                                 <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-                                    PIX: <strong id="rasa-pix-total">R$ 0,00</strong> (<span id="rasa-pix-count">0</span>)
+                                    PIX: <strong id="rasa-pix-total">R$ 0,00</strong> <span class="mobile-hide-extra">(<span id="rasa-pix-count">0</span>)</span>
                                 </span>
                                 <span class="px-2.5 py-1 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400">
-                                    STYLE: <strong id="rasa-style-total">0 STYLE</strong> (<span id="rasa-style-count">0</span>)
+                                    STYLE: <strong id="rasa-style-total">0 STYLE</strong> <span class="mobile-hide-extra">(<span id="rasa-style-count">0</span>)</span>
                                 </span>
                             </div>
                         </div>
@@ -919,7 +915,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base font-black text-white tracking-tight uppercase">Clientes com Prioridade</h3>
-                                    <p class="text-[11px] text-gray-400">Clique no nick para editar na hora • Destaque VIP</p>
+                                    <p class="mobile-hide-extra text-[11px] text-gray-400">Clique no nick para editar na hora • Destaque VIP</p>
                                 </div>
                             </div>
                             <span id="vip-count-badge" class="px-2.5 py-1 rounded-lg bg-crimson/20 text-crimson-bright font-mono text-xs font-bold">0 VIPs</span>
@@ -944,8 +940,8 @@
                             </div>
                             <div class="flex gap-2">
                                 <input type="text" id="vip-tag-input" placeholder="Etiqueta (ex: Top Comprador, Paga Rápido)"
-                                    class="flex-1 bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:border-crimson focus:outline-none">
-                                <button type="submit" class="px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-bright text-white text-xs font-bold shadow-md shadow-crimson/25 transition whitespace-nowrap">
+                                    class="mobile-hide-extra flex-1 bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:border-crimson focus:outline-none">
+                                <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-bright text-white text-xs font-bold shadow-md shadow-crimson/25 transition whitespace-nowrap">
                                     <i class="fa-solid fa-star mr-1"></i> Add VIP
                                 </button>
                             </div>
@@ -955,7 +951,7 @@
                         <div id="vip-list-container" class="p-4 space-y-2.5 max-h-[500px] overflow-y-auto"></div>
 
                         <!-- Top Buyers Automatic Ranking -->
-                        <div class="p-4 bg-obsidian/80 border-t border-white/10">
+                        <div class="mobile-hide-extra p-4 bg-obsidian/80 border-t border-white/10">
                             <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-2.5 flex items-center gap-1.5">
                                 <i class="fa-solid fa-fire text-crimson-bright"></i> Top Compradores (Automático)
                             </h4>
@@ -993,7 +989,7 @@
         </nav>
 
         <!-- FOOTER -->
-        <footer class="border-t border-white/5 py-4 px-6 text-center text-xs text-gray-500 font-mono">
+        <footer class="mobile-hide-extra border-t border-white/5 py-4 px-6 text-center text-xs text-gray-500 font-mono">
             ALEX RIFAS CONTÁBEIS • Sistema Sincronizado em Tempo Real (Alex & DuFlow) • Firebase Realtime Database
         </footer>
     </div>
@@ -1018,6 +1014,7 @@
         let db = null;
         let stateRef = null;
         let isFirebaseReady = false;
+        let isSavingToCloud = false;
 
         try {
             if (!firebase.apps.length) {
@@ -1034,9 +1031,9 @@
         // 2. CONSTANTS & INITIAL SEEDED DATA
         // ==========================================
         const STORAGE_KEYS = {
-            AUTH: 'alex_rifas_auth_user_v3',
-            CACHE: 'alex_rifas_cache_v3',
-            VIEW_MODE: 'alex_rifas_view_mode_v3'
+            AUTH: 'alex_rifas_auth_user_v4',
+            CACHE: 'alex_rifas_cache_v4',
+            VIEW_MODE: 'alex_rifas_view_mode_v4'
         };
 
         const VALID_USERS = {
@@ -1045,78 +1042,56 @@
         };
 
         const INITIAL_SEED_STATE = {
+            initialized: true,
             sales: [
                 {
-                    id: 's_buyu',
-                    datetime: '10/12/2026 21:55',
+                    id: 's_davy_20',
+                    datetime: '11/12/2026 10:00',
                     seller: 'DuFlow',
-                    buyer: 'BUYU',
+                    buyer: 'davy',
                     item: 'wars',
-                    qty: 11,
+                    qty: 1,
                     payment: 'PIX',
-                    value: 53.68,
-                    status: 'Pago',
-                    note: 'FEITO PRO ALEX'
-                },
-                {
-                    id: 's_mayk',
-                    datetime: '10/12/2026 21:39',
-                    seller: 'DuFlow',
-                    buyer: 'Mayk-devia2-pago3-pego+2=5',
-                    item: 'wars',
-                    qty: 5,
-                    payment: 'PIX',
-                    value: 25.00,
+                    value: 20.00,
                     status: 'Pago',
                     note: ''
                 },
                 {
-                    id: 's_daby',
-                    datetime: '10/12/2026 21:36',
+                    id: 's_mayk_25',
+                    datetime: '11/12/2026 10:05',
                     seller: 'DuFlow',
-                    buyer: 'daby',
+                    buyer: 'mayk',
                     item: 'wars',
-                    qty: 6,
+                    qty: 1,
                     payment: 'PIX',
-                    value: 20.00,
-                    status: 'Pendente',
+                    value: 25.00,
+                    status: 'Pago',
                     note: ''
                 }
             ],
             rifa17: [
                 {
-                    id: 'r17_srdark',
-                    datetime: '10/12/2026 21:36',
+                    id: 'r17_charle_24',
+                    datetime: '11/12/2026 10:10',
                     seller: 'DuFlow',
-                    participant: 'SrDark',
+                    participant: 'charle',
                     quotas: 2,
                     payment: 'PIX',
                     value: 24.00,
                     status: 'Pago'
-                }
-            ],
-            rifaAsa: [
-                {
-                    id: 'rasa_felipe',
-                    datetime: '10/12/2026 21:36',
-                    seller: 'Alex',
-                    participant: 'Felipe',
-                    quotas: 1,
-                    payment: 'PIX',
-                    value: 90.00,
-                    status: 'Pago'
                 },
                 {
-                    id: 'rasa_duflow',
-                    datetime: '10/12/2026 21:36',
-                    seller: 'Alex',
+                    id: 'r17_duflow_12',
+                    datetime: '11/12/2026 10:15',
+                    seller: 'DuFlow',
                     participant: 'DuFlow',
                     quotas: 1,
                     payment: 'PIX',
-                    value: 90.00,
+                    value: 12.00,
                     status: 'Pago'
                 }
             ],
+            rifaAsa: [],
             vips: [
                 { id: 'v1', nick: 'Vitiiiin', tag: 'Top 1 Comprador', color: '#eab308' },
                 { id: 'v2', nick: 'Wandler', tag: 'Prioridade Máxima', color: '#ef4444' },
@@ -1136,6 +1111,10 @@
         let currentSellerFilter = 'ALL';
         let searchQuery = '';
         let currentViewMode = 'pc';
+
+        // ==========================================
+        // 3. STATE NORMALIZATION, CACHE & FIREBASE
+        // ==========================================
         function normalizeState(raw) {
             const safe = raw && typeof raw === 'object' ? raw : {};
             const toArray = (val) => {
@@ -1146,6 +1125,7 @@
             };
             const ib = safe.initialBalance || {};
             return {
+                initialized: safe.initialized === true,
                 sales: toArray(safe.sales),
                 rifa17: toArray(safe.rifa17),
                 rifaAsa: toArray(safe.rifaAsa),
@@ -1162,6 +1142,117 @@
                     styleGeral: Number(ib.styleGeral) || 0
                 }
             };
+        }
+
+        function setCloudBadge(status, label) {
+            const badge = document.getElementById('cloud-status-badge');
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (!badge || !dot || !text) return;
+
+            text.textContent = label;
+            if (status === 'online') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+            } else if (status === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-sky-500/15 border border-sky-500/30 text-sky-300';
+                dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-amber-500/15 border border-amber-500/30 text-amber-300';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+            }
+        }
+
+        function saveToLocalCache() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.CACHE, JSON.stringify(appState));
+            } catch (err) {
+                console.warn('Cache local indisponível:', err);
+            }
+        }
+
+        function loadFromLocalCache() {
+            try {
+                const cachedRaw = localStorage.getItem(STORAGE_KEYS.CACHE);
+                if (cachedRaw) {
+                    const parsed = JSON.parse(cachedRaw);
+                    appState = normalizeState(parsed);
+                    appState.initialized = true;
+                }
+            } catch (err) {
+                console.warn('Erro ao ler cache local:', err);
+            }
+        }
+
+        function syncStateToCloud() {
+            appState.initialized = true;
+            saveToLocalCache();
+            renderAll();
+
+            if (!isFirebaseReady || !stateRef) {
+                setCloudBadge('offline', 'Cache Local');
+                return;
+            }
+
+            isSavingToCloud = true;
+            setCloudBadge('syncing', 'Salvando...');
+
+            stateRef.set({
+                initialized: true,
+                sales: appState.sales,
+                rifa17: appState.rifa17,
+                rifaAsa: appState.rifaAsa,
+                vips: appState.vips,
+                initialBalance: appState.initialBalance,
+                updatedAt: Date.now(),
+                updatedBy: currentUser || 'Sistema'
+            }).then(() => {
+                setCloudBadge('online', 'Sincronizado');
+                setTimeout(() => {
+                    isSavingToCloud = false;
+                }, 250);
+            }).catch((err) => {
+                console.error('Erro ao salvar no Firebase:', err);
+                isSavingToCloud = false;
+                setCloudBadge('offline', 'Erro Nuvem');
+                showToast('Falha ao salvar na nuvem. Mantido no cache local.', 'error');
+            });
+        }
+
+        function initFirebaseListeners() {
+            if (!isFirebaseReady || !stateRef) {
+                setCloudBadge('offline', 'Modo Local');
+                return;
+            }
+
+            setCloudBadge('syncing', 'Conectando...');
+
+            stateRef.on('value', (snapshot) => {
+                if (isSavingToCloud) return;
+
+                const val = snapshot.val();
+                if (val && typeof val === 'object') {
+                    const normalized = normalizeState(val);
+                    if (!normalized.initialized && normalized.sales.length === 0 && normalized.rifa17.length === 0 && normalized.rifaAsa.length === 0) {
+                        // Primeira inicialização real do banco vazio: grava seed uma única vez
+                        appState = normalizeState(INITIAL_SEED_STATE);
+                        syncStateToCloud();
+                    } else {
+                        appState = normalized;
+                        appState.initialized = true;
+                        saveToLocalCache();
+                        setCloudBadge('online', 'Sincronizado');
+                        renderAll();
+                    }
+                } else {
+                    // Nó inexistente no Firebase: grava o seed inicial marcado como initialized: true
+                    appState = normalizeState(INITIAL_SEED_STATE);
+                    syncStateToCloud();
+                }
+            }, (err) => {
+                console.error('Erro no listener do Firebase:', err);
+                setCloudBadge('offline', 'Offline');
+            });
         }
 
         // ==========================================
@@ -1198,7 +1289,6 @@
             document.body.classList.remove('view-mobile', 'view-pc');
             document.body.classList.add(currentViewMode === 'mobile' ? 'view-mobile' : 'view-pc');
 
-            // Login screen buttons
             const lMob = document.getElementById('login-mode-mobile');
             const lPc = document.getElementById('login-mode-pc');
             if (lMob && lPc) {
@@ -1211,7 +1301,6 @@
                 }
             }
 
-            // Header buttons
             const hMob = document.getElementById('header-mode-mobile');
             const hPc = document.getElementById('header-mode-pc');
             if (hMob && hPc) {
@@ -1300,6 +1389,11 @@
                 active.className = 'qcat-btn py-2.5 px-2 rounded-xl bg-crimson text-white text-xs font-extrabold text-center border border-crimson-bright';
             }
 
+            const itemBox = document.getElementById('q-item-box');
+            if (itemBox) {
+                itemBox.style.display = cat === 'sales' ? 'block' : 'none';
+            }
+
             const paySel = document.getElementById('q-payment');
             if (cat === 'sales') {
                 paySel.innerHTML = `<option value="PIX">PIX (R$)</option><option value="WARS">WARS</option><option value="STYLE">STYLE</option><option value="ITENS">ITENS</option>`;
@@ -1310,78 +1404,16 @@
             }
         }
 
-        function parseSmartText() {
-            const raw = (document.getElementById('smart-text-input').value || '').trim();
-            if (!raw) return;
-
-            const lower = raw.toLowerCase();
-            if (lower.includes('rifa17') || lower.includes('17war')) {
-                setQuickCategory('rifa17');
-            } else if (lower.includes('asa') || lower.includes('1.0')) {
-                setQuickCategory('rifaAsa');
-            } else {
-                setQuickCategory('sales');
-            }
-
-            if (/\balex\b/i.test(raw)) document.getElementById('q-seller').value = 'Alex';
-            if (/\bduflow\b/i.test(raw)) document.getElementById('q-seller').value = 'DuFlow';
-
-            if (/\bpendente\b/i.test(raw)) document.getElementById('q-status').value = 'Pendente';
-            else document.getElementById('q-status').value = 'Pago';
-
-            if (/\bstyle\b/i.test(raw)) {
-                document.getElementById('q-item').value = 'style';
-                if (document.getElementById('q-category').value === 'sales' && !/\bpix\b/i.test(raw)) {
-                    document.getElementById('q-payment').value = 'STYLE';
-                }
-            } else if (/\bwars?\b/i.test(raw)) {
-                document.getElementById('q-item').value = 'wars';
-            }
-
-            if (/\bpix\b/i.test(raw)) document.getElementById('q-payment').value = 'PIX';
-
-            const tokens = raw.split(/\s+/);
-            const numbers = [];
-            const wordTokens = [];
-
-            tokens.forEach(t => {
-                const cleanNum = t.replace(',', '.').replace(/^r\$/i, '');
-                if (/^\d+(\.\d+)?$/.test(cleanNum)) {
-                    numbers.push({ raw: t, val: parseFloat(cleanNum), hasDecimal: /[.,]/.test(t) });
-                } else if (!/^(pix|wars?|style|itens|alex|duflow|pago|pendente|rifa17|17war|asa|1\.0)$/i.test(t)) {
-                    wordTokens.push(t);
-                }
-            });
-
-            if (wordTokens.length > 0) {
-                document.getElementById('q-nick').value = wordTokens.join(' ');
-            }
-
-            if (numbers.length >= 2) {
-                document.getElementById('q-qty').value = Math.max(1, Math.round(numbers[0].val));
-                document.getElementById('q-value').value = numbers[1].val;
-            } else if (numbers.length === 1) {
-                if (numbers[0].hasDecimal || numbers[0].val >= 15) {
-                    document.getElementById('q-value').value = numbers[0].val;
-                } else {
-                    document.getElementById('q-qty').value = Math.max(1, Math.round(numbers[0].val));
-                }
-            }
-
-            showToast('Campos preenchidos automaticamente!', 'success');
-        }
-
         function handleMobileQuickSubmit(event) {
             event.preventDefault();
             const cat = document.getElementById('q-category').value;
-            const seller = document.getElementById('q-seller').value || currentUser || 'Alex';
+            const seller = document.getElementById('q-seller').value || currentUser || 'DuFlow';
             const status = document.getElementById('q-status').value || 'Pago';
             const nick = document.getElementById('q-nick').value.trim();
-            const item = document.getElementById('q-item').value.trim() || 'wars';
+            const item = (document.getElementById('q-item')?.value || 'wars').trim() || 'wars';
             const qty = parseInt(document.getElementById('q-qty').value, 10) || 1;
             const payment = document.getElementById('q-payment').value || 'PIX';
             const value = parseFloat(document.getElementById('q-value').value) || 0;
-            const note = document.getElementById('q-note').value.trim();
 
             if (!nick) return;
 
@@ -1396,7 +1428,7 @@
                     payment,
                     value,
                     status,
-                    note
+                    note: ''
                 });
             } else {
                 appState[cat].unshift({
@@ -1415,10 +1447,8 @@
             document.getElementById('q-nick').value = '';
             document.getElementById('q-value').value = '';
             document.getElementById('q-qty').value = 1;
-            document.getElementById('q-note').value = '';
-            document.getElementById('smart-text-input').value = '';
             closeMobileQuickModal();
-            showToast(`Lançamento de ${nick} salvo na nuvem!`, 'success');
+            showToast(`${nick} salvo na nuvem!`, 'success');
         }
 
         function incrementUnits(listKey, id) {
@@ -1524,7 +1554,7 @@
             const sale = {
                 id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 datetime: (fd.get('datetime') || '').trim() || getFormattedNow(),
-                seller: fd.get('seller') || currentUser || 'Alex',
+                seller: fd.get('seller') || currentUser || 'DuFlow',
                 buyer: (fd.get('buyer') || '').trim(),
                 item: (fd.get('item') || '').trim() || 'wars',
                 qty: parseInt(fd.get('qty'), 10) || 1,
@@ -1554,7 +1584,7 @@
             const entry = {
                 id: (listKey === 'rifa17' ? 'r17_' : 'rasa_') + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 datetime: (fd.get('datetime') || '').trim() || getFormattedNow(),
-                seller: fd.get('seller') || currentUser || 'Alex',
+                seller: fd.get('seller') || currentUser || 'DuFlow',
                 participant: (fd.get('participant') || '').trim(),
                 quotas: parseInt(fd.get('quotas'), 10) || 1,
                 payment: fd.get('payment') || 'PIX',
@@ -1669,7 +1699,7 @@
         }
 
         // ==========================================
-        // 8. VIP CLIENTS (CLIENTES COM PRIORIDADE)
+        // 8. VIP CLIENTS & TOP BUYERS RANKING
         // ==========================================
         function handleAddVip(event) {
             event.preventDefault();
@@ -1683,13 +1713,13 @@
             appState.vips.unshift({
                 id: 'v_' + Date.now(),
                 nick: nick,
-                tag: tagInput.value.trim() || 'VIP Prioridade',
+                tag: (tagInput?.value || '').trim() || 'VIP Prioridade',
                 color: colorInput.value
             });
 
             syncStateToCloud();
             nickInput.value = '';
-            tagInput.value = '';
+            if (tagInput) tagInput.value = '';
             showToast(`${nick} adicionado aos VIPs na nuvem!`, 'success');
         }
 
@@ -1724,6 +1754,84 @@
             return appState.vips.find(v => v.nick.trim().toLowerCase() === target) || null;
         }
 
+        function renderVipsAndRanking() {
+            const badge = document.getElementById('vip-count-badge');
+            const container = document.getElementById('vip-list-container');
+            const topContainer = document.getElementById('top-buyers-auto');
+
+            if (badge) {
+                badge.textContent = `${appState.vips.length} ${appState.vips.length === 1 ? 'VIP' : 'VIPs'}`;
+            }
+
+            if (container) {
+                if (appState.vips.length === 0) {
+                    container.innerHTML = `<p class="text-center text-gray-500 text-xs font-mono py-4">Nenhum cliente VIP cadastrado.</p>`;
+                } else {
+                    container.innerHTML = appState.vips.map(vip => `
+                        <div class="p-3 rounded-xl bg-charcoal border border-white/10 flex items-center justify-between gap-2" style="border-left: 4px solid ${escapeHTML(vip.color)};">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crown text-xs" style="color:${escapeHTML(vip.color)};"></i>
+                                    <input type="text" value="${escapeHTML(vip.nick)}"
+                                        onchange="updateVipNick('${vip.id}', this.value)"
+                                        class="bg-transparent font-extrabold text-sm text-white w-full focus:bg-obsidian focus:px-2 focus:py-0.5 focus:rounded focus:outline-none"
+                                        style="color:${escapeHTML(vip.color)};" title="Clique para editar o nick">
+                                </div>
+                                <p class="mobile-hide-extra text-[11px] text-gray-400 truncate mt-0.5">${escapeHTML(vip.tag || 'VIP Prioridade')}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <input type="color" value="${escapeHTML(vip.color)}"
+                                    onchange="updateVipColor('${vip.id}', this.value)"
+                                    class="mobile-hide-extra w-6 h-6 rounded cursor-pointer bg-transparent border-0" title="Cor do destaque">
+                                <button onclick="deleteVip('${vip.id}')" title="Remover VIP" class="p-1.5 rounded-lg text-gray-400 hover:text-crimson-bright hover:bg-crimson/15 transition text-xs">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (topContainer) {
+                const statsMap = new Map();
+                const addStat = (nick, countUnits) => {
+                    if (!nick) return;
+                    const key = nick.trim();
+                    const lower = key.toLowerCase();
+                    const prev = statsMap.get(lower) || { nick: key, entries: 0, units: 0 };
+                    prev.entries += 1;
+                    prev.units += Number(countUnits) || 1;
+                    statsMap.set(lower, prev);
+                };
+
+                appState.sales.forEach(s => addStat(s.buyer, s.qty));
+                appState.rifa17.forEach(r => addStat(r.participant, r.quotas));
+                appState.rifaAsa.forEach(r => addStat(r.participant, r.quotas));
+
+                const ranked = Array.from(statsMap.values())
+                    .sort((a, b) => b.units - a.units || b.entries - a.entries)
+                    .slice(0, 5);
+
+                if (ranked.length === 0) {
+                    topContainer.innerHTML = `<p class="text-gray-500 font-mono text-[11px]">Sem compras registradas ainda.</p>`;
+                } else {
+                    topContainer.innerHTML = ranked.map((item, idx) => {
+                        const vip = getVipMatch(item.nick);
+                        const nameStyle = vip ? `style="color:${escapeHTML(vip.color)}"` : 'class="text-white"';
+                        return `
+                            <div class="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-charcoal/80 border border-white/5">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <span class="font-mono font-extrabold text-crimson-bright">#${idx + 1}</span>
+                                    <span class="font-bold truncate" ${nameStyle}>${escapeHTML(item.nick)}</span>
+                                </div>
+                                <span class="font-mono text-[11px] text-gray-300 shrink-0">${item.units} un/cotas</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
         // ==========================================
         // 9. TABS & FILTERS
         // ==========================================
@@ -1742,10 +1850,12 @@
 
             ['sales', 'rifa17', 'rifaAsa'].forEach(sec => {
                 const el = document.getElementById(`section-${sec}`);
-                if (tab === 'all' || tab === sec) {
-                    el.classList.remove('hidden');
-                } else {
-                    el.classList.add('hidden');
+                if (el) {
+                    if (tab === 'all' || tab === sec) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
                 }
             });
         }
@@ -1887,7 +1997,6 @@
         }
 
         function renderRifaCounters(r17List, rasaList) {
-            // Rifa 17 WAR
             let r17Quotas = 0, r17WarSum = 0, r17WarCount = 0, r17PixSum = 0, r17PixCount = 0;
             r17List.forEach(r => {
                 r17Quotas += (Number(r.quotas) || 1);
@@ -1906,7 +2015,6 @@
             document.getElementById('r17-pix-total').textContent = formatCurrencyBRL(r17PixSum);
             document.getElementById('r17-pix-count').textContent = `${r17PixCount} pgto`;
 
-            // Rifa Asa WAR 1.0
             let rasaQuotas = 0, rasaPixSum = 0, rasaPixCount = 0, rasaStyleSum = 0, rasaStyleCount = 0;
             rasaList.forEach(r => {
                 rasaQuotas += (Number(r.quotas) || 1);
@@ -1933,7 +2041,7 @@
 
             if (rows.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="8" class="py-8 px-4 text-center text-gray-500 text-xs font-mono">Nenhum registro encontrado.</td></tr>`;
-                if (cardsContainer) cardsContainer.innerHTML = `<p class="py-6 text-center text-gray-500 text-xs font-mono">Nenhum registro encontrado.</p>`;
+                if (cardsContainer) cardsContainer.innerHTML = `<p class="py-6 text-center text-gray-500 text-xs font-mono">Nenhuma venda registrada.</p>`;
                 return;
             }
 
@@ -1994,35 +2102,27 @@
                     const valStr = s.payment === 'PIX' ? formatCurrencyBRL(s.value) : `${formatNumberClean(s.value)} ${s.payment}`;
                     const vip = getVipMatch(s.buyer);
                     const nameColor = vip ? `style="color:${vip.color}"` : '';
-                    const sellerBadge = s.seller === 'Alex'
-                        ? 'bg-crimson/20 text-crimson-bright border-crimson/30'
-                        : 'bg-sky-500/15 text-sky-400 border-sky-500/30';
                     const statusAction = s.status === 'Pago'
                         ? `<button onclick="toggleStatus('sales', '${s.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
-                             <i class="fa-solid fa-circle-check"></i> PAGO
+                             <i class="fa-solid fa-circle-check"></i> Pago
                            </button>`
                         : `<button onclick="toggleStatus('sales', '${s.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
-                             <i class="fa-solid fa-clock"></i> MARCAR PAGO
+                             <i class="fa-solid fa-clock"></i> Pendente
                            </button>`;
 
                     return `
                         <div class="p-3.5 rounded-2xl bg-charcoal border border-white/10 ${rowClass} space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center justify-between gap-2">
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                    <div class="flex items-center gap-1.5">
                                         ${vip ? `<i class="fa-solid fa-crown text-xs" style="color:${vip.color}"></i>` : ''}
                                         <span class="font-black text-base text-white truncate" ${nameColor}>${escapeHTML(s.buyer)}</span>
-                                        <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${sellerBadge}">${escapeHTML(s.seller)}</span>
                                     </div>
-                                    <p class="text-xs text-gray-300 mt-0.5">
-                                        ${escapeHTML(s.item)} • <strong class="font-mono text-white">${s.qty}x</strong> • <span class="font-mono text-gray-400">${escapeHTML(s.payment)}</span>
+                                    <p class="text-xs text-gray-400 mt-0.5 font-mono">
+                                        ${s.qty}x ${escapeHTML(s.item)} • ${escapeHTML(s.payment)} • ${escapeHTML(s.seller)}
                                     </p>
-                                    ${s.note ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[10px] font-bold">${escapeHTML(s.note)}</span>` : ''}
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <div class="font-mono font-black text-base text-white">${valStr}</div>
-                                    <div class="font-mono text-[10px] text-gray-500">${escapeHTML(s.datetime)}</div>
-                                </div>
+                                <div class="font-mono font-black text-base text-white shrink-0">${valStr}</div>
                             </div>
                             <div class="flex items-center gap-2 pt-2 border-t border-white/5">
                                 ${statusAction}
@@ -2100,34 +2200,27 @@
                     const valStr = r.payment === 'PIX' ? formatCurrencyBRL(r.value) : `${formatNumberClean(r.value)} ${r.payment}`;
                     const vip = getVipMatch(r.participant);
                     const nameColor = vip ? `style="color:${vip.color}"` : '';
-                    const sellerBadge = r.seller === 'Alex'
-                        ? 'bg-crimson/20 text-crimson-bright border-crimson/30'
-                        : 'bg-sky-500/15 text-sky-400 border-sky-500/30';
                     const statusAction = r.status === 'Pago'
                         ? `<button onclick="toggleStatus('${listKey}', '${r.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
-                             <i class="fa-solid fa-circle-check"></i> PAGO
+                             <i class="fa-solid fa-circle-check"></i> Pago
                            </button>`
                         : `<button onclick="toggleStatus('${listKey}', '${r.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
-                             <i class="fa-solid fa-clock"></i> MARCAR PAGO
+                             <i class="fa-solid fa-clock"></i> Pendente
                            </button>`;
 
                     return `
                         <div class="p-3.5 rounded-2xl bg-charcoal border border-white/10 ${rowClass} space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center justify-between gap-2">
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                    <div class="flex items-center gap-1.5">
                                         ${vip ? `<i class="fa-solid fa-crown text-xs" style="color:${vip.color}"></i>` : ''}
                                         <span class="font-black text-base text-white truncate" ${nameColor}>${escapeHTML(r.participant)}</span>
-                                        <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${sellerBadge}">${escapeHTML(r.seller)}</span>
                                     </div>
-                                    <p class="text-xs text-gray-300 mt-0.5">
-                                        <strong class="font-mono text-white">${r.quotas} ${r.quotas === 1 ? 'cota' : 'cotas'}</strong> • <span class="font-mono text-gray-400">${escapeHTML(r.payment)}</span>
+                                    <p class="text-xs text-gray-400 mt-0.5 font-mono">
+                                        ${r.quotas} ${r.quotas === 1 ? 'cota' : 'cotas'} • ${escapeHTML(r.payment)} • ${escapeHTML(r.seller)}
                                     </p>
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <div class="font-mono font-black text-base text-white">${valStr}</div>
-                                    <div class="font-mono text-[10px] text-gray-500">${escapeHTML(r.datetime)}</div>
-                                </div>
+                                <div class="font-mono font-black text-base text-white shrink-0">${valStr}</div>
                             </div>
                             <div class="flex items-center gap-2 pt-2 border-t border-white/5">
                                 ${statusAction}
